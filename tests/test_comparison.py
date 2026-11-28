@@ -169,11 +169,42 @@ def test_decline_rounds_to_cents():
     assert result.loss + result.remaining_value == pytest.approx(result.base_value)
 
 
+@pytest.mark.unit
+def test_plan_numbers_equal_weight():
+    # From the C3 "Done when" check: returns of 10%, 5%, -2%, and 20% at 25% each.
+    # 0.25 x (0.10 + 0.05 - 0.02 + 0.20) = 0.0825, and $10,000 x 1.0825 = $10,825.00
+    plan_stocks = [
+        ("AAA", "Technology", 0.40, 0.10),
+        ("BBB", "Technology", 0.30, 0.05),
+        ("CCC", "Healthcare", 0.20, -0.02),
+        ("DDD", "Energy", 0.10, 0.20),
+    ]
+    result = compare_equal_weight(make_portfolio(amount=10_000.00, stocks=plan_stocks))
+    assert result.equal_return == pytest.approx(0.0825)
+    assert result.equal_final_value == 10_825.00
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "amount, drop, loss, remaining",
+    [
+        (10_000.00, 0.10, 1_000.00, 9_000.00),
+        (999.99, 0.10, 100.00, 899.99),  # 99.999 rounds to 100.00
+        (10_000.00, 0.30, 3_000.00, 7_000.00),
+    ],
+)
+def test_plan_numbers_decline(amount, drop, loss, remaining):
+    # The hand-checked numbers from the C3 "Done when" check in the master plan.
+    result = decline_scenario(make_portfolio(amount=amount), drop=drop)
+    assert result.loss == loss
+    assert result.remaining_value == remaining
+
+
 # ---------- negative: bad input gives a clear error, not a wrong answer ----------
 
 
 @pytest.mark.negative
-@pytest.mark.parametrize("drop", [-0.10, 1.01, 10.0, math.nan])
+@pytest.mark.parametrize("drop", [-0.10, 1.5, 1.01, 10.0, math.nan])
 def test_decline_refuses_a_drop_outside_0_to_1(drop):
     with pytest.raises(ValueError, match="between 0 and 1"):
         decline_scenario(make_portfolio(), drop=drop)
