@@ -30,7 +30,7 @@ def get_stock_stats():
 
 st.set_page_config(page_title="Stock Portfolio Suggestion Engine")
 st.title("Stock Portfolio Suggestion Engine")
-st.write("Type an amount and pick a risk profile. The app looks at one year past "
+st.write("Type an amount and pick a risk profile. The app looks at one year of the past "
          "prices and suggests 4 stocks, so you can see how return, risk, and "
          "diversification fit together. "
     )
@@ -64,6 +64,7 @@ if st.button("Suggest my portfolio", type="primary"):
                     "Chosen": "✓" if s.ticker in chosen else "",
                     "Ticker": s.ticker,
                     "Company": s.sector,
+                    "Sector": s.sector,
                     "Historical return": pct(s.hist_return),
                 }
                 for s in stats
@@ -125,6 +126,6 @@ if st.button("Suggest my portfolio", type="primary"):
     )
     
     st.caption(
-        f"Data: Yahoo Finance through finance, adjusted closing prices, "
-        f"{stats[0].start_data} to {stats[0].end_date}, {len(stats)} stocks. See data/README.md"
+        f"Data: Yahoo Finance through yfinance, adjusted closing prices, "
+        f"{stats[0].start_date} to {stats[0].end_date}, {len(stats)} stocks. See data/README.md"
     )
