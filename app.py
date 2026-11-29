@@ -63,7 +63,7 @@ if st.button("Suggest my portfolio", type="primary"):
                     
                     "Chosen": "✓" if s.ticker in chosen else "",
                     "Ticker": s.ticker,
-                    "Company": s.sector,
+                    "Company": s.name,
                     "Sector": s.sector,
                     "Historical return": pct(s.hist_return),
                 }
