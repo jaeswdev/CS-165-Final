@@ -59,6 +59,7 @@ def test_valid_input_shows_four_stocks_and_every_section(monkeypatch):
     monkeypatch.setattr(strategy, "suggest_portfolio", fake_suggest_portfolio)
     at = run_app("$10,000", "Balanced")
     assert len(at.error) == 0
+    assert len(at.excepton) == 0
     assert len(at.dataframe[1].value) == 4
     assert len(at.dataframe[0].value) == 15
     headers = [h.value for h in at.subheader]

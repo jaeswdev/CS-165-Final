@@ -10,13 +10,13 @@ import streamlit as st
 
 from src import analysis, comparison, strategy, validation
 NOTICE = (
-    "Educational only: this is not financial advce, it makes no trades, "
+    "Educational only: this is not financial advice, it makes no trades, "
     "and past returns do not guarantee future results."
 )
 
 def pct(fraction: float) -> str:
-    """0.1234 -> "12.34%" (CONTRACT.md format)."""
-    return f"{fraction * 100: .2f}%"
+    """0.1234 ->"12.34%" (CONTRACT.md format)."""
+    return f"{fraction * 100:.2f}%"
 
 def money(dollars: float) -> str:
     """1234.5 -> "$1,234.50"; a negative amount -> "1,234.50"."""
@@ -30,8 +30,8 @@ def get_stock_stats():
 
 st.set_page_config(page_title="Stock Portfolio Suggestion Engine")
 st.title("Stock Portfolio Suggestion Engine")
-st.write("Type an amount and pick a risk profile. The app looks at one year at past "
-         "prices and suggests 4 stocks, so you can seee how return , risk, and "
+st.write("Type an amount and pick a risk profile. The app looks at one year past "
+         "prices and suggests 4 stocks, so you can see how return, risk, and "
          "diversification fit together. "
     )
 st.info(NOTICE)
@@ -64,8 +64,7 @@ if st.button("Suggest my portfolio", type="primary"):
                     "Chosen": "✓" if s.ticker in chosen else "",
                     "Ticker": s.ticker,
                     "Company": s.sector,
-                    "Historical return":
-                        pct(s.hist_return),
+                    "Historical return": pct(s.hist_return),
                 }
                 for s in stats
             ]
@@ -96,7 +95,7 @@ if st.button("Suggest my portfolio", type="primary"):
     
     st.subheader("Why these stocks")
     st.write(portfolio.why_selected)
-    st.subheader("How your risk porfile changed this")
+    st.subheader("How your risk profile changed this")
     st.write(portfolio.profile_effect)
     
     result = comparison.compare_equal_weight(portfolio)
@@ -121,11 +120,11 @@ if st.button("Suggest my portfolio", type="primary"):
     col3.metric("Estimated loss", money(scenario.loss))
     col4.metric("Remaining value", money(scenario.remaining_value))
     st.caption(
-        "When every stock falls by the same amount, the weight do not matter: the "
-        "whole portfolio  falls 10%. Diversification helps when stocks move differently."
+        "When every stock falls by the same amount, the weights do not matter: the "
+        "whole portfolio falls 10%. Diversification helps when stocks move differently."
     )
     
     st.caption(
-        f"Data: Yahoo Finance through yfinance, adjusted closing prices, "
+        f"Data: Yahoo Finance through finance, adjusted closing prices, "
         f"{stats[0].start_data} to {stats[0].end_date}, {len(stats)} stocks. See data/README.md"
     )
