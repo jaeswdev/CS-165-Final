@@ -11,3 +11,4 @@
 | 2026-11-28 | Chelsea | C1, C2 | Claude | Proposed the strategy rules (D7, D8) and wrote src/strategy.py and tests/test_strategy.py | Ran pytest: 177 passed; checked the picks against the rules |
 | 2026-11-28 | Chelsea | C5 | Claude | Wrote docs/architecture.md and the two diagrams | Checked every function and error against the code |
 | 2026-11-28 | Chelsea | C6 | Claude | Drafted report sections 6, 7, and 11 | Checked the numbers and claims against our code |
+| 2026-11-29 | Chelsea | C8 | Claude | Wrote README.md from the repo, requirements.txt, and data/README.md | Checked the setup commands, versions, and every link |
