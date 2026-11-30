@@ -4,6 +4,7 @@ runs the app.py like a user would: type, choose, click, then read the screen
 from pathlib import Path
 
 import pytest
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from src import analysis, strategy
@@ -67,10 +68,34 @@ def test_valid_input_shows_four_stocks_and_every_section(monkeypatch):
     assert "If all 4 stocks fall 10%" in headers
     remaining = [m.value for m in at.metric if m.label == "Remaining value"]
     assert remaining == ["$9,000.00"]
-
 @pytest.mark.unit
 def test_profile_options_come_from_validation():
     
     at = AppTest.from_file(APP, default_timeout = TIMEOUT).run()
     assert tuple(at.selectbox[0].options) == ("Conservative", "Balanced", "Growth")
 
+@pytest.mark.negative
+def test_data_error_shows_a_message_and_no_portfolio(monkeypatch):
+    def broken_data(*args, **kwargs):
+        raise analysis.DataError("Missing data file: data/prices.csv")
+
+    st.cache_data.clear()  # otherwise the data cached by an earlier test hides the error
+    monkeypatch.setattr(analysis, "load_stock_stats", broken_data)
+    at = run_app("10000", "Growth")
+    assert len(at.error) == 1
+    assert "Missing data file" in at.error[0].value
+    assert len(at.dataframe) == 0
+    assert len(at.exception) == 0
+
+
+@pytest.mark.negative
+def test_strategy_value_error_shows_a_message_and_no_portfolio(monkeypatch):
+    def broken_strategy(profile, stats, amount):
+        raise ValueError("fewer than 3 sectors in the data")
+
+    monkeypatch.setattr(strategy, "suggest_portfolio", broken_strategy)
+    at = run_app("10000", "Growth")
+    assert len(at.error) == 1
+    assert "fewer than 3 sectors" in at.error[0].value
+    assert len(at.dataframe) == 0
+    assert len(at.exception) == 0

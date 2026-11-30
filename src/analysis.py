@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.data_loader import DATA_DIR, Dataset, load_dataset
+from src.data_loader import DATA_DIR, DataError, Dataset, load_dataset
 from src.models import StockStats
 
 TRADING_DAYS = 252  # trading days in one year, used to annualize volatility

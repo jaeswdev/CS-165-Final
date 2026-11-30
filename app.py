@@ -52,8 +52,17 @@ if st.button("Suggest my portfolio", type="primary"):
         st.error(profile_error)
     if amount_error or profile_error:
         st.stop()
-    stats = get_stock_stats()
-    portfolio = strategy.suggest_portfolio(profile,stats,amount)
+    try:
+        stats = get_stock_stats()
+    except analysis.DataError as error:
+        st.error(f"Sorry, the stock data could not be loaded: {error}")
+        st.stop()
+
+    try:
+        portfolio = strategy.suggest_portfolio(profile, stats, amount)
+    except ValueError as error:
+        st.error(f"Sorry, a portfolio could not be built from our data: {error}")
+        st.stop()
     chosen = {holding.ticker for holding in portfolio.holdings}
     st.subheader("Stock analysis: all stocks, past year")
     st.dataframe(
