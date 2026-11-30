@@ -192,8 +192,8 @@ All three share one picking rule: take the best-ranked stock from 3 different
 sectors, then the next best stock left. A tie goes to the ticker first A-Z (D7, D8).
 
 - **Benefits:** a new profile is one new class plus one `register_strategy()` call
-  (D20), with no change to the app, the math, or the other profiles. Each profile
-  is small and can be tested on its own.
+  (D20), and its name added to `validation.PROFILES`, with no change to the app, the
+  math, or the other profiles. Each profile is small and can be tested on its own.
 - **Trade-offs:** more classes than one long function, and a reader has to look in
   a few places to see all the rules. We keep the shared steps in helper functions
   (`pick_four`, `weights_by_rank`) so each class stays short.
@@ -212,7 +212,7 @@ the same `clean_dataset` function, so the cleaning rules are the same everywhere
 
 | Change | Files that change | Files that stay untouched |
 |---|---|---|
-| **A new strategy** (for example "Dividend") | `strategy.py`: one new class and one `register_strategy()` call; `tests/test_strategy.py`: tests for it. If D20 is accepted, `validation.PROFILES` comes from `STRATEGIES`, so the app's select box shows the new profile with no other change. | `app.py`, `analysis.py`, `comparison.py`, `data_loader.py`, the data files |
+| **A new strategy** (for example "Dividend") | `strategy.py`: one new class and one `register_strategy()` call; `validation.py`: add the new name to `PROFILES` (the app's select box shows the profiles from this tuple); `tests/test_strategy.py`: tests for it | `app.py`, `analysis.py`, `comparison.py`, `data_loader.py`, the data files |
 | **A new data provider** (for example a CSV from another site, or an API) | `data_loader.py`: one new `PriceProvider` class that returns the same `Dataset`; its tests | `app.py`, `validation.py`, `analysis.py`, `strategy.py`, `comparison.py` |
 | **100 stocks instead of 15** | `scripts/download_data.py` (the ticker list), the data files, `data/README.md`, and `MAX_TICKERS` in `data_loader.py` (the instructions allow at most 20, so this is a requirement change); `CONTRACT.md` | `strategy.py` (it ranks any number of stocks and sectors), `analysis.py`, `comparison.py`, `validation.py`. In `app.py` the 100-row stock table may need paging. |
 
