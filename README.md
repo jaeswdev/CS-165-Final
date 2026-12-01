@@ -109,7 +109,7 @@ From `requirements.txt`:
 
 - **Report:** [docs/report.docx](docs/report.docx)
 - **Slides:** [docs/slides.pdf](docs/slides.pdf)
-- **Loom video (1 minute):** [add the Loom link here] (https://www.loom.com/share/22b00d1345b949bc8651bd63741ffda6)
+- **Loom video (1 minute):** [1-minute demo](https://www.loom.com/share/22b00d1345b949bc8651bd63741ffda6)
 - **Architecture and design:** [docs/architecture.md](docs/architecture.md)
 - **Requirements and acceptance criteria:** [docs/acceptance-criteria.md](docs/acceptance-criteria.md)
 - **Test results:** [docs/test-results.md](docs/test-results.md)
