@@ -3,7 +3,7 @@
 - **Date:** 2026-11-28
 - **Code tested:** branch `anahi/A2-screens`, commit `412f888` (main with C2 strategy, plus the A2 screens)
 - **Command:** `pytest -v --cov=src`, then `pytest -m <category>` for each category
-- **Result:** 181 tests, **181 passed, 0 failed**
+- **Result:** 183 tests, **183 passed, 0 failed**
 - **Code coverage of `src/`:** **99%** (383 statements, 4 not run, all in `data_loader.py`)
 
 ## 1. Automated tests by category
@@ -15,9 +15,9 @@ Every test has exactly one marker from `pytest.ini` (D21), and pytest runs with 
 | Unit        | One function on its own (returns, weights, dollars, input checks, strategy rules)   | 92      |
 | Integration | Two or more modules together (data loading into analysis, strategy into comparison) | 8       |
 | Acceptance  | One acceptance criterion end to end through the app (AppTest)                       | 1       |
-| Negative    | Bad input or bad data gives a clear error, not a wrong answer                       | 73      |
+| Negative    | Bad input or bad data gives a clear error, not a wrong answer                       | 75      |
 | Regression  | Results on our saved data that must not change, and fixed bugs                      | 7       |
-| **Total**   |                                                                                     | **181** |
+| **Total**   |                                                                                     | **183** |
 
 Coverage by module:
 

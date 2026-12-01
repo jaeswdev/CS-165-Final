@@ -33,3 +33,10 @@
 | 2026-11-28 | Chelsea | C5 | Claude | Wrote docs/architecture.md and the two diagrams | Checked every function and error against the code |
 | 2026-11-28 | Chelsea | C6 | Claude | Drafted report sections 6, 7, and 11 | Checked the numbers and claims against our code |
 | 2026-11-29 | Chelsea | C8 | Claude | Wrote README.md from the repo, requirements.txt, and data/README.md | Checked the setup commands, versions, and every link |
+| 2026-11-28 | Anahi | A2 | Claude | Wrote app.py and tests/test_app.py from CONTRACT.md | Typed them in myself; fixed start_date, the Company column, and typos; pytest: 181 passed |
+| 2026-11-28 | Anahi | A3 | Claude | Drafted docs/acceptance-criteria.md (R1-R8, AC1-AC8) | Checked every test name and message against the code |
+| 2026-11-28 | Anahi | A5 | Claude | Drafted docs/test-results.md from the pytest output | Ran the app myself for each criterion and took the screenshots |
+| 2026-11-28 | Anahi | A6 | Claude | Built the calculation-verification spreadsheet and write-up | Compared the app's numbers with the spreadsheet myself; all matched |
+| 2026-11-28 | Anahi | A8, A9 | Claude | Wrote the Loom script and slides 3, 8, and 9 | Checked the numbers against the app and test results |
+| 2026-11-29 | Anahi | A2 fix | Claude | Added DataError and ValueError messages in app.py with 2 tests | Checked the 2 tests fail without the fix and pass with it; pytest: 183 passed |
+| 2026-11-30 | Anahi | A7 | Claude | Drafted report sections 8 and 9 and my reflection | Rewrote them in my own words |
